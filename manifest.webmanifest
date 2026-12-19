@@ -1,0 +1,18 @@
+{
+  "name": "La Roue de la Fortune",
+  "short_name": "La Roue",
+  "description": "Budget, trésorerie et échéances, en local.",
+  "lang": "fr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ff8a5c",
+  "theme_color": "#ff8a5c",
+  "icons": [
+    { "src": "./icon-192.png?v=roue", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png?v=roue", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-maskable-512.png?v=roue", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "./icon.svg?v=roue", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

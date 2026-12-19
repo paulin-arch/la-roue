@@ -1,0 +1,624 @@
+{
+  "format": "pilotage-finances",
+  "schemaVersion": 1,
+  "exportedAt": "2026-12-18T12:00:00.000Z",
+  "data": {
+    "accounts": [
+      {
+        "id": "cc",
+        "name": "Compte courant",
+        "kind": "checking",
+        "currency": "EUR",
+        "liquidity": "immediate",
+        "withdrawalLeadDays": 0,
+        "active": true,
+        "openingDate": "2026-12-18",
+        "openingBalanceCents": 61000,
+        "note": "Prêt, dépenses courantes et syndic",
+        "order": 0
+      },
+      {
+        "id": "livret_a",
+        "name": "Livret A",
+        "kind": "savings",
+        "currency": "EUR",
+        "liquidity": "immediate",
+        "withdrawalLeadDays": 0,
+        "active": true,
+        "openingDate": "2026-12-18",
+        "openingBalanceCents": 820000,
+        "note": "Réserve travaux et précaution",
+        "order": 1
+      },
+      {
+        "id": "av",
+        "name": "Assurance-vie",
+        "kind": "investment",
+        "currency": "EUR",
+        "liquidity": "delayed",
+        "withdrawalLeadDays": 60,
+        "active": true,
+        "openingDate": "2026-12-18",
+        "openingBalanceCents": 950000,
+        "note": "Valeur communiquée ; valeur de rachat nette inconnue ; retrait non instantané",
+        "order": 2,
+        "valuation": {
+          "netSurrenderCents": null
+        }
+      },
+      {
+        "id": "dette_immo",
+        "name": "Prêt immobilier",
+        "kind": "debt",
+        "currency": "EUR",
+        "liquidity": "none",
+        "withdrawalLeadDays": 0,
+        "active": true,
+        "openingDate": "2026-12-18",
+        "openingBalanceCents": null,
+        "note": "Capital restant dû non renseigné",
+        "order": 3,
+        "valuation": {
+          "monthlyPaymentCents": 82000
+        }
+      }
+    ],
+    "transactions": [],
+    "rules": [
+      {
+        "id": "r_salaire",
+        "label": "Salaire net",
+        "kind": "income",
+        "frequency": "monthly",
+        "startDate": "2026-12-28",
+        "dayOfMonth": 28,
+        "amountCents": 240000,
+        "accountId": "cc",
+        "categoryId": "salaire",
+        "essential": true,
+        "enabled": true,
+        "certainty": "estimated",
+        "dateKnown": false,
+        "isSalary": true,
+        "note": "Montant de référence à confirmer"
+      },
+      {
+        "id": "r_pret",
+        "label": "Mensualité prêt immobilier",
+        "kind": "expense",
+        "frequency": "monthly",
+        "startDate": "2027-01-05",
+        "dayOfMonth": 5,
+        "amountCents": 82000,
+        "accountId": "cc",
+        "categoryId": "pret_immo",
+        "essential": true,
+        "enabled": true,
+        "certainty": "confirmed",
+        "dateKnown": false,
+        "note": ""
+      },
+      {
+        "id": "r_abo_0",
+        "label": "Box internet",
+        "kind": "expense",
+        "frequency": "monthly",
+        "startDate": "2027-01-10",
+        "dayOfMonth": 10,
+        "amountCents": 3999,
+        "accountId": "cc",
+        "categoryId": "telecom",
+        "essential": false,
+        "enabled": true,
+        "certainty": "estimated",
+        "dateKnown": false,
+        "note": "Ancien montant, à vérifier"
+      },
+      {
+        "id": "r_abo_1",
+        "label": "Streaming",
+        "kind": "expense",
+        "frequency": "monthly",
+        "startDate": "2027-01-14",
+        "dayOfMonth": 14,
+        "amountCents": 1299,
+        "accountId": "cc",
+        "categoryId": "abonnements",
+        "essential": false,
+        "enabled": true,
+        "certainty": "estimated",
+        "dateKnown": false,
+        "note": "Ancien montant, à vérifier"
+      },
+      {
+        "id": "r_util_0",
+        "label": "Électricité",
+        "kind": "expense",
+        "frequency": "monthly",
+        "startDate": "2027-01-08",
+        "dayOfMonth": 8,
+        "amountCents": 5500,
+        "accountId": "cc",
+        "categoryId": "energie",
+        "essential": true,
+        "enabled": true,
+        "certainty": "estimated",
+        "dateKnown": false,
+        "note": "Estimation à personnaliser"
+      },
+      {
+        "id": "r_prov_0",
+        "label": "Taxe foncière",
+        "kind": "expense",
+        "frequency": "yearly",
+        "startDate": "2027-10-15",
+        "dayOfMonth": 15,
+        "amountCents": 90000,
+        "accountId": "cc",
+        "categoryId": "taxe_fonciere",
+        "essential": true,
+        "enabled": true,
+        "certainty": "estimated",
+        "dateKnown": false,
+        "note": "Débit annuel ; mensualisé dans le budget comme provision virtuelle"
+      },
+      {
+        "id": "r_prov_1",
+        "label": "Assurance habitation",
+        "kind": "expense",
+        "frequency": "yearly",
+        "startDate": "2027-07-01",
+        "dayOfMonth": 1,
+        "amountCents": 18000,
+        "accountId": "cc",
+        "categoryId": "assurance_habitation",
+        "essential": true,
+        "enabled": true,
+        "certainty": "estimated",
+        "dateKnown": false,
+        "note": "Débit annuel ; mensualisé dans le budget comme provision virtuelle"
+      }
+    ],
+    "categories": [
+      {
+        "id": "salaire",
+        "name": "Salaire",
+        "group": "income",
+        "monthlyBudgetCents": 0,
+        "essential": false,
+        "archived": false
+      },
+      {
+        "id": "revenu_exceptionnel",
+        "name": "Revenu exceptionnel",
+        "group": "income",
+        "monthlyBudgetCents": 0,
+        "essential": false,
+        "archived": false
+      },
+      {
+        "id": "dividendes",
+        "name": "Dividendes",
+        "group": "income",
+        "monthlyBudgetCents": 0,
+        "essential": false,
+        "archived": false
+      },
+      {
+        "id": "interets",
+        "name": "Intérêts",
+        "group": "income",
+        "monthlyBudgetCents": 0,
+        "essential": false,
+        "archived": false
+      },
+      {
+        "id": "pret_immo",
+        "name": "Prêt immobilier",
+        "group": "fixed",
+        "monthlyBudgetCents": 0,
+        "essential": true,
+        "archived": false
+      },
+      {
+        "id": "telecom",
+        "name": "Téléphone & internet",
+        "group": "fixed",
+        "monthlyBudgetCents": 0,
+        "essential": true,
+        "archived": false
+      },
+      {
+        "id": "abonnements",
+        "name": "Abonnements",
+        "group": "fixed",
+        "monthlyBudgetCents": 0,
+        "essential": false,
+        "archived": false
+      },
+      {
+        "id": "energie",
+        "name": "Électricité",
+        "group": "fixed",
+        "monthlyBudgetCents": 0,
+        "essential": true,
+        "archived": false
+      },
+      {
+        "id": "taxe_fonciere",
+        "name": "Taxe foncière",
+        "group": "provision",
+        "monthlyBudgetCents": 0,
+        "essential": true,
+        "archived": false
+      },
+      {
+        "id": "assurance_habitation",
+        "name": "Assurance habitation",
+        "group": "provision",
+        "monthlyBudgetCents": 0,
+        "essential": true,
+        "archived": false
+      },
+      {
+        "id": "transports",
+        "name": "Transports",
+        "group": "variable",
+        "monthlyBudgetCents": 7000,
+        "essential": true,
+        "archived": false
+      },
+      {
+        "id": "courses",
+        "name": "Courses alimentaires",
+        "group": "variable",
+        "monthlyBudgetCents": 32000,
+        "essential": true,
+        "archived": false
+      },
+      {
+        "id": "sorties",
+        "name": "Restaurants, bars et sorties",
+        "group": "variable",
+        "monthlyBudgetCents": 8000,
+        "essential": false,
+        "archived": false
+      },
+      {
+        "id": "sante",
+        "name": "Hygiène et santé",
+        "group": "variable",
+        "monthlyBudgetCents": 4000,
+        "essential": true,
+        "archived": false
+      },
+      {
+        "id": "tabac",
+        "name": "Tabac",
+        "group": "variable",
+        "monthlyBudgetCents": 0,
+        "essential": false,
+        "archived": false
+      },
+      {
+        "id": "divers",
+        "name": "Divers",
+        "group": "variable",
+        "monthlyBudgetCents": 0,
+        "essential": false,
+        "archived": false
+      },
+      {
+        "id": "frais_bancaires",
+        "name": "Frais & fiscalité",
+        "group": "other",
+        "monthlyBudgetCents": 0,
+        "essential": false,
+        "archived": false
+      },
+      {
+        "id": "copro_courantes",
+        "name": "Copro — charges courantes",
+        "group": "reserve",
+        "monthlyBudgetCents": 0,
+        "essential": true,
+        "archived": false,
+        "ordinaryCharge": true
+      },
+      {
+        "id": "copro_alur",
+        "name": "Copro — fonds travaux ALUR",
+        "group": "reserve",
+        "monthlyBudgetCents": 0,
+        "essential": true,
+        "archived": false,
+        "ordinaryCharge": true
+      },
+      {
+        "id": "copro_travaux_couverture",
+        "name": "Copro — couverture & isolation",
+        "group": "reserve",
+        "monthlyBudgetCents": 0,
+        "essential": true,
+        "archived": false
+      },
+      {
+        "id": "copro_travaux_caves",
+        "name": "Copro — joints & ventilation caves",
+        "group": "reserve",
+        "monthlyBudgetCents": 0,
+        "essential": true,
+        "archived": false
+      }
+    ],
+    "obligations": [
+      {
+        "id": "appel_2027-01-01",
+        "label": "Appel syndic du 01/01/2027",
+        "dueDate": "2027-01-01",
+        "actualDebitDate": null,
+        "components": [
+          {
+            "categoryId": "copro_courantes",
+            "label": "Charges courantes",
+            "amountCents": 40000
+          },
+          {
+            "categoryId": "copro_alur",
+            "label": "Fonds travaux ALUR",
+            "amountCents": 2000
+          },
+          {
+            "categoryId": "copro_travaux_couverture",
+            "label": "Réfection couverture et isolation",
+            "amountCents": 300000
+          },
+          {
+            "categoryId": "copro_travaux_caves",
+            "label": "Joints de voûtes et ventilation des caves",
+            "amountCents": 30000
+          }
+        ],
+        "confirmed": true,
+        "paymentAccountId": "cc",
+        "status": "planned",
+        "note": "Appel émis"
+      },
+      {
+        "id": "appel_2027-04-01",
+        "label": "Appel syndic du 01/04/2027",
+        "dueDate": "2027-04-01",
+        "actualDebitDate": null,
+        "components": [
+          {
+            "categoryId": "copro_courantes",
+            "label": "Charges courantes",
+            "amountCents": 40000
+          },
+          {
+            "categoryId": "copro_alur",
+            "label": "Fonds travaux ALUR",
+            "amountCents": 2000
+          },
+          {
+            "categoryId": "copro_travaux_couverture",
+            "label": "Réfection couverture et isolation",
+            "amountCents": 300000
+          },
+          {
+            "categoryId": "copro_travaux_caves",
+            "label": "Joints de voûtes et ventilation des caves",
+            "amountCents": 30000
+          }
+        ],
+        "confirmed": false,
+        "paymentAccountId": "cc",
+        "status": "planned",
+        "note": "Prévision à confirmer avec les prochains documents"
+      },
+      {
+        "id": "appel_2027-07-01",
+        "label": "Appel syndic du 01/07/2027",
+        "dueDate": "2027-07-01",
+        "actualDebitDate": null,
+        "components": [
+          {
+            "categoryId": "copro_courantes",
+            "label": "Charges courantes",
+            "amountCents": 40000
+          },
+          {
+            "categoryId": "copro_alur",
+            "label": "Fonds travaux ALUR",
+            "amountCents": 2000
+          },
+          {
+            "categoryId": "copro_travaux_couverture",
+            "label": "Réfection couverture et isolation",
+            "amountCents": 300000
+          },
+          {
+            "categoryId": "copro_travaux_caves",
+            "label": "Joints de voûtes et ventilation des caves",
+            "amountCents": 30000
+          }
+        ],
+        "confirmed": false,
+        "paymentAccountId": "cc",
+        "status": "planned",
+        "note": "Prévision à confirmer avec les prochains documents"
+      },
+      {
+        "id": "appel_2027-10-01",
+        "label": "Appel syndic du 01/10/2027",
+        "dueDate": "2027-10-01",
+        "actualDebitDate": null,
+        "components": [
+          {
+            "categoryId": "copro_courantes",
+            "label": "Charges courantes",
+            "amountCents": 40000
+          },
+          {
+            "categoryId": "copro_alur",
+            "label": "Fonds travaux ALUR",
+            "amountCents": 2000
+          },
+          {
+            "categoryId": "copro_travaux_couverture",
+            "label": "Réfection couverture et isolation",
+            "amountCents": 300000
+          },
+          {
+            "categoryId": "copro_travaux_caves",
+            "label": "Joints de voûtes et ventilation des caves",
+            "amountCents": 30000
+          }
+        ],
+        "confirmed": false,
+        "paymentAccountId": "cc",
+        "status": "planned",
+        "note": "Prévision à confirmer avec les prochains documents"
+      }
+    ],
+    "envelopes": [
+      {
+        "id": "env_travaux",
+        "name": "Travaux copropriété",
+        "accountId": "livret_a",
+        "targetCents": 372000,
+        "allocatedCents": 0,
+        "purpose": "Prochain appel du syndic",
+        "priority": 1
+      },
+      {
+        "id": "env_precaution",
+        "name": "Épargne de précaution",
+        "accountId": "livret_a",
+        "targetCents": 400000,
+        "allocatedCents": 0,
+        "purpose": "Imprévus",
+        "priority": 2
+      },
+      {
+        "id": "env_taxe",
+        "name": "Taxe foncière",
+        "accountId": "cc",
+        "targetCents": 90000,
+        "allocatedCents": 0,
+        "purpose": "Provision annuelle",
+        "priority": 3
+      },
+      {
+        "id": "env_assurance",
+        "name": "Assurance habitation",
+        "accountId": "cc",
+        "targetCents": 18000,
+        "allocatedCents": 0,
+        "purpose": "Provision annuelle",
+        "priority": 4
+      }
+    ],
+    "expectedIncomes": [
+      {
+        "id": "inc_attendue",
+        "label": "Rentrée exceptionnelle attendue",
+        "amountCents": 500000,
+        "expectedDate": null,
+        "certainty": "estimated",
+        "destinationAccountId": "cc",
+        "status": "expected",
+        "categoryId": "revenu_exceptionnel",
+        "note": ""
+      },
+      {
+        "id": "inc_hypothese",
+        "label": "Cadeau (hypothèse)",
+        "amountCents": 100000,
+        "expectedDate": null,
+        "certainty": "hypothetical",
+        "destinationAccountId": "cc",
+        "status": "expected",
+        "categoryId": "revenu_exceptionnel",
+        "note": ""
+      }
+    ],
+    "transferPlans": [],
+    "scenarios": [
+      {
+        "id": "prudent",
+        "name": "Prudent",
+        "builtin": true,
+        "description": "Aucune rentrée hypothétique avant encaissement. Objectif mensuel testé, déficits affichés.",
+        "incomeOverrides": {},
+        "categoryBudgetOverrides": {},
+        "extraEvents": [],
+        "version": 1
+      },
+      {
+        "id": "heritage",
+        "name": "Rentrée attendue",
+        "builtin": true,
+        "description": "La rentrée attendue principale arrive à la date saisie (à ajuster).",
+        "incomeOverrides": {
+          "inc_attendue": {
+            "enabled": true,
+            "date": "2027-06-01",
+            "accountId": "livret_a"
+          }
+        },
+        "categoryBudgetOverrides": {},
+        "extraEvents": [],
+        "version": 1
+      },
+      {
+        "id": "optimiste",
+        "name": "Optimiste",
+        "builtin": true,
+        "description": "Toutes les rentrées attendues arrivent aux dates saisies.",
+        "incomeOverrides": {
+          "inc_attendue": {
+            "enabled": true,
+            "date": "2027-06-01",
+            "accountId": "livret_a"
+          },
+          "inc_hypothese": {
+            "enabled": true,
+            "date": "2026-12-28",
+            "accountId": "livret_a"
+          }
+        },
+        "categoryBudgetOverrides": {},
+        "extraEvents": [],
+        "version": 1
+      }
+    ],
+    "settings": {
+      "id": "settings",
+      "locale": "fr-FR",
+      "onboarded": false,
+      "lastReconciledDate": "2026-12-18",
+      "checkingAccountId": "cc",
+      "reserveAccountId": "livret_a",
+      "investmentAccountId": "av",
+      "monthlyTransferTargetCents": 35000,
+      "transferTargetStartMonth": "2027-01",
+      "minCheckingBalanceCents": 10000,
+      "reserveThresholdCents": 400000,
+      "prepLeadDays": 0,
+      "obligationFunding": "full",
+      "alertThresholds": [
+        60,
+        30,
+        7,
+        1
+      ],
+      "avWithdrawalCostRatePct": 0,
+      "avKeepCents": 100000,
+      "staleBalanceDays": 14,
+      "horizonEnd": "2027-12-31",
+      "activeScenarioId": "prudent",
+      "lastBackupAt": null
+    }
+  }
+}
