@@ -270,9 +270,9 @@
       },
       {
         "id": "courses",
-        "name": "Courses alimentaires",
+        "name": "Courses, hygiène et santé",
         "group": "variable",
-        "monthlyBudgetCents": 32000,
+        "monthlyBudgetCents": 36000,
         "essential": true,
         "archived": false
       },
@@ -288,9 +288,9 @@
         "id": "sante",
         "name": "Hygiène et santé",
         "group": "variable",
-        "monthlyBudgetCents": 4000,
+        "monthlyBudgetCents": 0,
         "essential": true,
-        "archived": false
+        "archived": true
       },
       {
         "id": "tabac",
